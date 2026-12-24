@@ -5,21 +5,13 @@ using spot instances for amd64 and arm64 (Graviton) builds. It is brought up,
 used and torn down, never run 24/7. See [README.md](README.md) for the design,
 cost model and roadmap.
 
-## Structure
+## File Notes
 
-```text
-├── terraform/                  # (planned) VPC, EKS, system node group, Karpenter, ARC Helm releases
-├── kubernetes/                 # (planned) Karpenter NodePool/EC2NodeClass, runner scale set values
-├── .pre-commit-config.yaml     # gitleaks, markdownlint-cli2 (Docker), hygiene hooks, zizmor, terraform fmt/validate/trivy
-├── .markdownlint.yaml          # MD013 (line length) disabled
-├── AGENTS.md / CLAUDE.md       # Agent guidance; CLAUDE.md only imports AGENTS.md
-├── LICENSE                     # MPL-2.0
-└── .github/
-    ├── CODEOWNERS              # * @chorrell
-    ├── dependabot.yml          # `tooling` group (Actions + pre-commit) plus a separate terraform entry
-    ├── zizmor.yml              # chorrell/* may be tag-pinned; everything else hash-pinned
-    └── workflows/              # Stubs calling chorrell/workflows (markdownlint, pre-commit, zizmor, automerge)
-```
+- `terraform/` and `kubernetes/` are planned and do not exist yet.
+- `terraform/` will hold the VPC, EKS, the system node group, Karpenter and the
+  ARC Helm releases.
+- `kubernetes/` will hold the Karpenter NodePool and EC2NodeClass, and the values
+  for the runner scale sets.
 
 ## Rules
 
